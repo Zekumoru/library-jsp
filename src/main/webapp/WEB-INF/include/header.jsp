@@ -13,6 +13,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title><%= pageTitle %></title>
 	<link rel="stylesheet" href="<%= headerContextPath %>/styles.css">
+	<script src="<%= headerContextPath %>/script.js" defer></script>
 </head>
 <body>
 	<header class="site-header">

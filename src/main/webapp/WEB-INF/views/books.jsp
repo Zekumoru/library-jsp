@@ -30,10 +30,6 @@
 	boolean hasPrevious = (Boolean) request.getAttribute("hasPrevious");
 	boolean hasNext = (Boolean) request.getAttribute("hasNext");
 
-	String noticeMessage = (String) request.getAttribute("noticeMessage");
-	String errorMessage = (String) request.getAttribute("errorMessage");
-	String formTitle = (String) request.getAttribute("formTitle");
-	String formAuthor = (String) request.getAttribute("formAuthor");
 	String contextPath = request.getContextPath();
 %>
 <%@ include file="/WEB-INF/include/header.jsp" %>
@@ -45,27 +41,19 @@
 		<p>Page <%= pageNumber %> of <%= totalPages %>. Total books: <%= totalBooks %>.</p>
 	</section>
 
-	<% if (noticeMessage != null) { %>
-		<p class="message message--success"><%= escapeHtml(noticeMessage) %></p>
-	<% } %>
-
-	<% if (errorMessage != null) { %>
-		<p class="message message--error"><%= escapeHtml(errorMessage) %></p>
-	<% } %>
+	<div id="message-area" class="message-area" aria-live="polite"></div>
 
 	<section class="panel">
 		<h2>Create Book</h2>
-		<form class="book-form" action="<%= contextPath %>/books" method="post">
-			<input type="hidden" name="action" value="create">
-
+		<form class="book-form" action="<%= contextPath %>/api/books" method="post" data-api-method="POST" data-api-redirect-template="<%= contextPath %>/books/{id}">
 			<label>
 				<span>Title</span>
-				<input type="text" name="title" value="<%= escapeHtml(formTitle) %>" required>
+				<input type="text" name="title" required>
 			</label>
 
 			<label>
 				<span>Author</span>
-				<input type="text" name="author" value="<%= escapeHtml(formAuthor) %>" required>
+				<input type="text" name="author" required>
 			</label>
 
 			<button class="button" type="submit">Create</button>

@@ -15,8 +15,6 @@
 	request.setAttribute("pageTitle", "Book Details");
 
 	Book book = (Book) request.getAttribute("book");
-	String noticeMessage = (String) request.getAttribute("noticeMessage");
-	String errorMessage = (String) request.getAttribute("errorMessage");
 	String contextPath = request.getContextPath();
 %>
 <%@ include file="/WEB-INF/include/header.jsp" %>
@@ -24,24 +22,15 @@
 <main class="page">
 	<section class="page-title">
 		<p class="eyebrow">Book #<%= book.getId() %></p>
-		<h1><%= escapeHtml(book.getTitle()) %></h1>
-		<p>Author: <%= escapeHtml(book.getAuthor()) %></p>
+		<h1 class="js-book-title"><%= escapeHtml(book.getTitle()) %></h1>
+		<p>Author: <span class="js-book-author"><%= escapeHtml(book.getAuthor()) %></span></p>
 	</section>
 
-	<% if (noticeMessage != null) { %>
-		<p class="message message--success"><%= escapeHtml(noticeMessage) %></p>
-	<% } %>
-
-	<% if (errorMessage != null) { %>
-		<p class="message message--error"><%= escapeHtml(errorMessage) %></p>
-	<% } %>
+	<div id="message-area" class="message-area" aria-live="polite"></div>
 
 	<section class="panel">
 		<h2>Edit Book</h2>
-		<form class="book-form" action="<%= contextPath %>/books" method="post">
-			<input type="hidden" name="action" value="update">
-			<input type="hidden" name="id" value="<%= book.getId() %>">
-
+		<form class="book-form" action="<%= contextPath %>/api/books/<%= book.getId() %>" method="post" data-api-method="PUT">
 			<label>
 				<span>Title</span>
 				<input type="text" name="title" value="<%= escapeHtml(book.getTitle()) %>" required>
@@ -62,9 +51,7 @@
 	<section class="panel panel--danger">
 		<h2>Delete Book</h2>
 		<p>Delete this book from the catalog.</p>
-		<form action="<%= contextPath %>/books" method="post">
-			<input type="hidden" name="action" value="delete">
-			<input type="hidden" name="id" value="<%= book.getId() %>">
+		<form action="<%= contextPath %>/api/books/<%= book.getId() %>" method="post" data-api-method="DELETE" data-api-redirect="<%= contextPath %>/books" data-api-confirm="Delete this book?">
 			<button class="button button--danger" type="submit">Delete</button>
 		</form>
 	</section>
