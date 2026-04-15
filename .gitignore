@@ -1,0 +1,48 @@
+# =========================
+# Eclipse (IDE metadata)
+# =========================
+.classpath
+.project
+.settings/
+.factorypath
+.recommenders/
+
+# =========================
+# Build outputs
+# =========================
+bin/
+out/
+build/
+
+# =========================
+# Maven (if/when you add it)
+# =========================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+.buildNumber
+
+# =========================
+# WTP / Dynamic Web Project outputs
+# =========================
+WebContent/WEB-INF/classes/
+WebContent/WEB-INF/lib/
+
+# =========================
+# Logs / temp
+# =========================
+*.log
+tmp/
+temp/
+*.tmp
+*~
+
+# =========================
+# OS junk
+# =========================
+.DS_Store
+Thumbs.db
